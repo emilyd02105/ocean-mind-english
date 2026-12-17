@@ -107,13 +107,18 @@ function st(e,k){S.ex[e]=S.ex[e]||{};return S.ex[e][k]=S.ex[e][k]||{ans:{},sub:f
 function doneN(e){return DATA[e].filter(s=>st(e,s.id).first).length;}
 function counts(e,sec){const r=st(e,sec.id);let c=0,w=0,b=0;sec.qs.forEach(q=>{const a=r.ans[q.n];if(a===undefined)b++;else if(a===q.a)c++;else w++;});return{c,w,b};}
 function fmt(t){try{return new Date(t).toLocaleString('vi-VN');}catch(e){return ''}}
-function home(){let h='<div class="card" style="background:linear-gradient(120deg,#293b9e,#6375f5 60%,#22b99a);color:white;border:0;padding:25px"><span style="font-size:11px;font-weight:850;letter-spacing:1px;opacity:.85">OCEAN MIND ENGLISH · SEMESTER 1</span><h2 style="color:white;font-size:30px;margin:10px 0 6px">Ôn tập học kỳ I · Tiếng Anh 11</h2><p style="color:rgba(255,255,255,.88);margin:0">Unit 3–5 · 4 đề luyện tập · 160 câu hỏi</p></div><h2 style="margin:24px 2px 12px">Chọn đề ôn tập</h2><p class="muted">Mỗi đề có 6 phần nhỏ. Làm xong phần nào, nộp phần đó để xem đáp án và lời giải.</p><div class="grid">';
+function home(){let h='<div class="card" style="background:linear-gradient(120deg,#293b9e,#6375f5 60%,#22b99a);color:white;border:0;padding:25px"><span style="font-size:11px;font-weight:850;letter-spacing:1px;opacity:.85">OCEAN MIND ENGLISH · SEMESTER 1</span><h2 style="color:white;font-size:30px;margin:10px 0 6px">Ôn tập học kỳ I · Tiếng Anh 11</h2><p style="color:rgba(255,255,255,.88);margin:0">Unit 3–5 · 4 đề luyện tập · 160 câu hỏi</p></div>
+<div class="card" style="margin-top:18px;border:2px solid var(--pr)">
+<h3>Thông tin học sinh</h3><p class="muted" style="margin-top:0">Vui lòng nhập đầy đủ họ tên và lớp trước khi bắt đầu làm bài.</p>
+<div class="grid"><div><label class="l" for="nm">Họ và tên *</label><input class="f" id="nm" value="${esc(S.name)}" placeholder="Nhập họ và tên" autocomplete="name" required></div>
+<div><label class="l" for="cl">Lớp *</label><input class="f" id="cl" value="${esc(S.cls)}" placeholder="Ví dụ: 11A1" required></div></div>
+<p class="muted" id="student-hint" style="margin:10px 0 0">${S.name.trim()&&S.cls.trim()?'Thông tin đã được lưu. Có thể bắt đầu làm bài.':'Hai thông tin trên là bắt buộc.'}</p>
+</div><h2 style="margin:24px 2px 12px">Chọn đề ôn tập</h2><p class="muted">Mỗi đề có 6 phần nhỏ. Làm xong phần nào, nộp phần đó để xem đáp án và lời giải.</p><div class="grid">';
 const gradients=['linear-gradient(135deg,#4054cf 0%,#667cf4 55%,#91a3ff 100%)','linear-gradient(135deg,#087f78 0%,#18aa98 55%,#66d5b9 100%)','linear-gradient(135deg,#c86c21 0%,#efa13a 55%,#ffd17a 100%)','linear-gradient(135deg,#bd4771 0%,#df6990 55%,#f49ab2 100%)'];
-for(let e=0;e<4;e++){const n=doneN(e);h+=`<div class="card exam-tile" data-mark="0${e+1}" style="background:${gradients[e]}"><span class="chip">${'PRACTICE TEST 0'+(e+1)}</span><h3 style="font-size:23px;margin:18px 0 5px;color:white">Đề ôn tập số ${e+1}</h3><p style="color:rgba(255,255,255,.84);margin:0">40 câu hỏi · 6 phần · Unit 3–5</p><span class="chip" style="margin-top:12px">${n==6?'Đã hoàn thành ✔':'Đã nộp '+n+'/6 phần'}</span><div class="bar"><i style="width:${n/6*100}%"></i></div><button class="btn" data-act="exam" data-e="${e}">${n?'Tiếp tục luyện tập':'Bắt đầu làm bài'} →</button></div>`;}
+for(let e=0;e<4;e++){const n=doneN(e);h+=`<div class="card exam-tile" data-mark="0${e+1}" style="background:${gradients[e]}"><span class="chip">${'PRACTICE TEST 0'+(e+1)}</span><h3 style="font-size:23px;margin:18px 0 5px;color:white">Đề ôn tập số ${e+1}</h3><p style="color:rgba(255,255,255,.84);margin:0">40 câu hỏi · 6 phần · Unit 3–5</p><span class="chip" style="margin-top:12px">${n==6?'Đã hoàn thành ✔':'Đã nộp '+n+'/6 phần'}</span><div class="bar"><i style="width:${n/6*100}%"></i></div><button class="btn" data-act="exam" data-e="${e}" ${S.name.trim()&&S.cls.trim()?'':'disabled'}>${n?'Tiếp tục luyện tập':'Bắt đầu làm bài'} →</button></div>`;}
 return h+'</div>';}
 function exam(){const e=V.e,n=doneN(e);let h=`<button class="back" data-act="home">← Về danh sách đề</button><h2>Đề ôn số ${e+1}</h2>
-<div class="card"><div class="grid"><div><label class="l">Họ và tên (không bắt buộc)</label><input class="f" id="nm" value="${esc(S.name)}" placeholder="Nhập họ và tên"></div><div><label class="l">Lớp (không bắt buộc)</label><input class="f" id="cl" value="${esc(S.cls)}" placeholder="Ví dụ: 11A1"></div></div></div>
-<div class="card"><b>Tiến độ: ${n}/6 phần đã nộp</b><div class="bar"><i style="width:${n/6*100}%"></i></div></div>`;
+<div class="card"><b>Học sinh:</b> ${esc(S.name)} · <b>Lớp:</b> ${esc(S.cls)}<br><span class="muted">Tiến độ: ${n}/6 phần đã nộp</span><div class="bar"><i style="width:${n/6*100}%"></i></div></div>`;
 DATA[e].forEach((s,i)=>{const r=st(e,s.id),f=r.first;h+=`<button class="secbtn ${f?'done':''}" data-act="sec" data-s="${i}"><span><b>Phần ${s.id}.</b> ${s.name}<br><span class="muted">Câu ${s.from}–${s.to}</span></span>${f?`<span class="chip ok">Đúng ${f.c}/${s.qs.length}</span>`:'<span class="chip">Chưa nộp</span>'}</button>`;});
 const miss=DATA[e].filter(s=>!st(e,s.id).first).map(s=>s.id);
 h+=`<div class="card"><h3>Phiếu xác nhận đã làm bài</h3>${miss.length?`<p class="muted">Cần nộp đủ 6 phần mới nhận được phiếu. Còn thiếu: phần ${miss.join(', ')}.</p>`:'<p class="muted">Bạn đã nộp đủ 6 phần. Phiếu đã sẵn sàng.</p>'}<button class="btn gr" data-act="cert" ${miss.length?'disabled':''}>Xem phiếu xác nhận</button> <button class="btn ghost" data-act="reset">Xoá tiến độ đề này</button></div>`;
@@ -149,7 +154,7 @@ function flash(m){toast=m;render(true);setTimeout(()=>{toast='';render(true);},1
 function doSubmit(){const e=V.e,sec=DATA[e][V.s],r=st(e,sec.id),k=counts(e,sec);r.practice=!!r.first;r.sub=true;if(!r.first)r.first={c:k.c,w:k.w,b:k.b,t:Date.now()};modal=null;save();render(false);}
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,e=V.e;
 if(a=='home'){V.v='home';img='';render();}
-else if(a=='exam'){if(t.dataset.e!==undefined)V.e=+t.dataset.e;V.v='exam';img='';render();}
+else if(a=='exam'){if(!S.name.trim()||!S.cls.trim()){V.v='home';render();flash('Vui lòng nhập họ tên và lớp trước khi làm bài');return;}if(t.dataset.e!==undefined)V.e=+t.dataset.e;V.v='exam';img='';render();}
 else if(a=='sec'){V.s=+t.dataset.s;V.v='sec';render();}
 else if(a=='pick'){const r=st(e,DATA[e][V.s].id);r.ans[+t.dataset.q]=+t.dataset.i;save();render(true);}
 else if(a=='submit'){const sec=DATA[e][V.s],k=counts(e,sec);if(k.b>0){modal={t:'warn',b:k.b};render(true);}else doSubmit();}
@@ -162,6 +167,6 @@ else if(a=='cert'){V.v='cert';img='';render();}
 else if(a=='img'){img=makeImg();render(true);}
 else if(a=='copy'){const tx=certText(e);let ok=false;const fb=()=>{const ta=document.createElement('textarea');ta.value=tx;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(x){}document.body.removeChild(ta);flash(ok?'Đã sao chép phiếu':'Không sao chép được, hãy chụp màn hình');};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(()=>flash('Đã sao chép phiếu'),fb);else fb();}});
-document.addEventListener('input',ev=>{if(ev.target.id=='nm'){S.name=ev.target.value;save();}else if(ev.target.id=='cl'){S.cls=ev.target.value;save();}});
+document.addEventListener('input',ev=>{if(ev.target.id=='nm'||ev.target.id=='cl'){if(ev.target.id=='nm')S.name=ev.target.value;else S.cls=ev.target.value;save();const ready=!!(S.name.trim()&&S.cls.trim());document.querySelectorAll('[data-act="exam"][data-e]').forEach(b=>b.disabled=!ready);const hint=$('student-hint');if(hint)hint.textContent=ready?'Thông tin đã được lưu. Có thể bắt đầu làm bài.':'Vui lòng nhập đầy đủ họ tên và lớp để mở đề.';}});
 render();
 </script></body></html>
