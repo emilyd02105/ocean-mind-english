@@ -99,6 +99,7 @@ const DATA=[[{"id": "A", "name": "Sắp xếp câu/đoạn", "from": 1, "to": 5,
 const KEY='oceanmind_hk1_en11_v1';
 let S={name:'',cls:'',ex:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+S.name=String(S.name||'');S.cls=String(S.cls||'');S.ex=(S.ex&&typeof S.ex==='object')?S.ex:{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const L='ABCD';
